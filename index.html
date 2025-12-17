@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIX SHOP | Piezas Únicas</title>
+    <link rel="icon" href="favicon.ico">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"> 
+    
+    <style>
+        /* ======================================
+            MIX SHOP - ESTILO "CLEAN PASTEL"
+           ====================================== */
+        :root {
+            --color-bg-white: #ffffff;       
+            --color-bg-light: #f9f9f9;       
+            --color-text-main: #4a4a4a;      
+            --color-text-light: #888888;     
+            --color-accent: #E08E6D;         
+            --color-accent-hover: #cd7b5a;   
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 0; padding: 0;
+            background-color: var(--color-bg-white); 
+            color: var(--color-text-main);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 { color: #333; font-weight: 700; letter-spacing: -0.5px; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px 15px; }
+
+        header { background-color: var(--color-bg-white); padding: 50px 0 30px; text-align: center; }
+
+        .site-logo {
+            width: 220px; height: 220px;
+            object-fit: cover; border-radius: 50%;
+            margin: 0 auto 20px; display: block;
+        }
+
+        h1 { font-size: 2.8em; margin: 10px 0; text-transform: uppercase; letter-spacing: 2px; font-weight: 800; color: #2c2c2c; }
+
+        .subtitle { font-size: 1.2em; color: var(--color-text-light); margin-bottom: 20px; font-weight: 300; }
+
+        .info-badges { display: flex; justify-content: center; gap: 15px; margin-top: 15px; }
+
+        .badge {
+            background-color: var(--color-bg-light); color: var(--color-text-main); 
+            padding: 8px 20px; border-radius: 50px; font-size: 0.85em; 
+            display: flex; align-items: center; font-weight: 500; border: 1px solid #eee;
+        }
+
+        .badge i { margin-right: 8px; color: var(--color-accent); }
+
+        .sticky-nav {
+            position: sticky; top: 0; z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95); 
+            padding: 15px 0; border-bottom: 1px solid #f0f0f0;
+            backdrop-filter: blur(5px); overflow-x: auto; white-space: nowrap; 
+        }
+
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 15px; display: flex; justify-content: center; gap: 10px; }
+
+        .filter-btn {
+            background: transparent; border: none; color: var(--color-text-light);
+            padding: 8px 18px; border-radius: 25px; cursor: pointer;
+            font-weight: 600; font-size: 0.95em; transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover { color: var(--color-accent); background-color: #fff0eb; }
+
+        .filter-btn.active {
+            background-color: var(--color-accent); color: white;
+            box-shadow: 0 4px 10px rgba(224, 142, 109, 0.3);
+        }
+
+        .btn-kids { color: #888; }
+        .btn-kids:hover { color: #d46898; background-color: #fce4ec; }
+        .btn-kids.active { background-color: #f48fb1; color: white; }
+
+        .result-count { text-align: center; margin: 30px 0; font-size: 0.9em; color: #bbb; text-transform: uppercase; letter-spacing: 1px; }
+
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 40px 30px; margin-bottom: 80px; }
+
+        .product-card { background-color: white; border-radius: 0; overflow: hidden; transition: transform 0.3s ease; border: 1px solid transparent; }
+
+        .product-card:hover { transform: translateY(-5px); border-color: #eee; }
+
+        .card-img { height: 280px; position: relative; background-color: white; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+
+        .card-img img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.5s ease; cursor: zoom-in; }
+
+        /* Estilo para el placeholder cuando no hay imagen */
+        .placeholder-icon { display: none; color: #eee; font-size: 4em; }
+        .card-img.no-img { background-color: #fafafa; }
+        .card-img.no-img .placeholder-icon { display: block; }
+        .card-img.no-img img { display: none; }
+
+        .img-badge { position: absolute; top: 10px; left: 10px; background-color: rgba(255,255,255,0.9); color: #999; padding: 4px 8px; font-size: 0.7em; letter-spacing: 1px; z-index: 10; }
+
+        .card-body { padding: 15px 0; text-align: center; }
+
+        .card-title { font-size: 1.1em; margin: 10px 0 5px; color: #333; font-weight: 600; }
+
+        .card-price { font-size: 1.2em; color: var(--color-accent); font-weight: 700; margin-bottom: 8px; font-family: Georgia, serif; }
+
+        .card-desc { font-size: 0.85em; color: #999; margin-bottom: 15px; padding: 0 10px; line-height: 1.4; }
+
+        .btn-buy {
+            display: inline-block; padding: 10px 25px; background-color: var(--color-accent); 
+            color: white; text-decoration: none; border-radius: 4px; 
+            font-size: 0.85em; font-weight: 600; letter-spacing: 1px;
+            text-transform: uppercase; transition: background-color 0.2s;
+        }
+
+        .btn-buy:hover { background-color: var(--color-accent-hover); }
+
+        .float-wa {
+            position: fixed; width: 60px; height: 60px; bottom: 30px; right: 30px;
+            background-color: #25D366; color: white; border-radius: 50%;
+            font-size: 30px; z-index: 1001; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4); transition: transform 0.3s;
+        }
+        .float-wa:hover { transform: scale(1.1); }
+
+        /* MODAL */
+        .modal {
+            display: none; position: fixed; z-index: 2000; padding-top: 50px;
+            left: 0; top: 0; width: 100%; height: 100%; overflow: auto; 
+            background-color: rgba(0,0,0,0.9); justify-content: center; align-items: center; flex-direction: column;
+        }
+
+        .modal-content { margin: auto; display: block; width: auto; max-width: 90%; max-height: 85vh; border-radius: 5px; animation: zoom 0.3s; }
+
+        @keyframes zoom { from {transform:scale(0)} to {transform:scale(1)} }
+
+        .close { position: absolute; top: 20px; right: 35px; color: #f1f1f1; font-size: 40px; font-weight: bold; cursor: pointer; }
+
+        .local-info { background-color: var(--color-bg-light); padding: 60px 15px; text-align: center; margin-top: 50px; }
+
+        .local-info h3 { font-size: 1.8em; margin-bottom: 40px; color: var(--color-accent); }
+
+        .steps { display: flex; justify-content: center; gap: 50px; flex-wrap: wrap; max-width: 900px; margin: 0 auto; }
+
+        .step { flex: 1; min-width: 150px; }
+
+        .step i { font-size: 2.5em; margin-bottom: 15px; color: #ccc; }
+
+        @media (max-width: 768px) {
+            .nav-container { justify-content: flex-start; }
+            .products-grid { grid-template-columns: 1fr 1fr; gap: 15px; } 
+            .card-img { height: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <img src="imagenes/logo.jpg" alt="Logo MIX SHOP" class="site-logo">
+            <h1>MIX SHOP</h1>
+            <p class="subtitle">Todo lo que buscas, a un solo "click"</p>
+            <div class="info-badges">
+                <span class="badge"><i class="fas fa-truck-fast"></i> Entrega Personal o Envío</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="sticky-nav">
+        <div class="nav-container">
+            <button class="filter-btn active" onclick="filterSelection('all')">Ver Todo</button>
+            <button class="filter-btn" onclick="filterSelection('termos')">Termos</button>
+            <button class="filter-btn" onclick="filterSelection('bisuteria')">Bisutería</button>
+            <button class="filter-btn" onclick="filterSelection('artesanal')">Artesanal</button>
+            <button class="filter-btn" onclick="filterSelection('cuidado')">Cuidado Personal</button>
+            <button class="filter-btn" onclick="filterSelection('tazas')">Tazas</button>
+            <button class="filter-btn" onclick="filterSelection('papeleria')">Papelería</button>
+            <button class="filter-btn" onclick="filterSelection('celulares')">Tech</button>
+            <button class="filter-btn btn-kids" onclick="filterSelection('kids')">Zona KIDS 🦄</button>
+            <button class="filter-btn" onclick="filterSelection('regalos')">Regalos</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="result-count" class="result-count">Mostrando catálogo completo</div>
+        <div class="products-grid" id="catalog"></div>
+    </div>
+
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImg">
+    </div>
+
+    <a href="https://wa.me/529811050933" class="float-wa" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div class="local-info">
+        <h3>¿CÓMO COMPRAR?</h3>
+        <div class="steps">
+            <div class="step"><i class="fas fa-heart"></i><p>1. Elige tus favoritos</p></div>
+            <div class="step"><i class="fab fa-whatsapp"></i><p>2. Envía pedido por WA</p></div>
+            <div class="step"><i class="fas fa-gift"></i><p>3. Recibe tu paquete</p></div>
+        </div>
+        <p class="footer-note">Aceptamos diversos métodos de pago. ¡Compra local y segura!</p>
+    </div>
+
+    <script>
+        const whatsappNumber = "529811050933";
+        
+        const products = [
+            // IDs 1-50: Termos & Accesorios
+            { id: 1, name: "Tapa Protectora 'Osito'", cat: "termos", price: "$45", desc: "Silicón grado alimenticio. Compatible con Stanley." },
+            { id: 2, name: "Tapa Protectora 'Nube'", cat: "termos", price: "$45", desc: "Protege tu popote del polvo." },
+            { id: 3, name: "Tapa Protectora 'Flor'", cat: "termos", price: "$45", desc: "Diseño floral minimalista." },
+            { id: 4, name: "Boot de Silicón Base", cat: "termos", price: "$80", desc: "Protector de base antideslizante." },
+            { id: 5, name: "Charm de Inicial (Letra)", cat: "termos", price: "$60", desc: "Personaliza tu termo con tu inicial." },
+            { id: 6, name: "Correa de Transporte", cat: "termos", price: "$120", desc: "Lleva tu termo cómodamente al hombro." },
+            { id: 7, name: "Set Limpieza Popotes", cat: "termos", price: "$30", desc: "Cepillos especiales de acero." },
+            { id: 8, name: "Tapa 'Cactus' 3D", cat: "termos", price: "$50", desc: "Divertido diseño de desierto." },
+            { id: 9, name: "Organizador de Termos", cat: "termos", price: "$200", desc: "Para alacena, acrílico transparente." },
+            { id: 10, name: "Strap Corto de Mano", cat: "termos", price: "$90", desc: "Estilo macramé para el asa." },
+            { id: 11, name: "Botella Termo Deportivo 1L", cat: "termos", price: "$350", desc: "Mantiene frío 24h, varios colores." },
+            { id: 12, name: "Mini Termo Café 200ml", cat: "termos", price: "$180", desc: "Perfecto para espresso, acero inox." },
+            { id: 13, name: "Termo de Vidrio con Infusor", cat: "termos", price: "$220", desc: "Para tés y aguas de frutas." },
+            { id: 14, name: "Popote Reutilizable Acero", cat: "termos", price: "$40", desc: "Set de 4 piezas con funda." },
+            { id: 15, name: "Tapa a Presión Anti-Derrames", cat: "termos", price: "$70", desc: "Asegura el cierre de tu vaso." },
+            { id: 16, name: "Termo Glitter Rosa 500ml", cat: "termos", price: "$290", desc: "Doble pared, efecto brillante." },
+            { id: 17, name: "Botella Deportiva Motivacional", cat: "termos", price: "$320", desc: "Marcas de tiempo y mensajes." },
+            { id: 18, name: "Calentador USB para Taza", cat: "termos", price: "$150", desc: "Mantiene tu bebida caliente en el escritorio." },
+            { id: 19, name: "Asa de Neopreno para Termo", cat: "termos", price: "$95", desc: "Agarre cómodo y protector." },
+            { id: 20, name: "Termo Slim Acero Inox", cat: "termos", price: "$280", desc: "Diseño elegante y discreto." },
+            { id: 21, name: "Protector Popote 'Mariposa'", cat: "termos", price: "$45", desc: "Ideal para popotes de 10mm." },
+            { id: 22, name: "Estuche de Neopreno para Termo", cat: "termos", price: "$110", desc: "Aislamiento extra y protección." },
+            { id: 23, name: "Termo de Bambú Grabado", cat: "termos", price: "$380", desc: "Personalizado a láser, ecológico." },
+            { id: 24, name: "Set 3 Popotes Curvos", cat: "termos", price: "$60", desc: "Acero inoxidable, diferentes tamaños." },
+            { id: 25, name: "Tapón Silicona para Termo", cat: "termos", price: "$35", desc: "Evita fugas en la boquilla." },
+            { id: 26, name: "Termo para Sopa/Alimentos", cat: "termos", price: "$250", desc: "Boca ancha, mantiene caliente 8h." },
+            { id: 27, name: "Tapa con Pajilla Deslizable", cat: "termos", price: "$85", desc: "Fácil de abrir con una mano." },
+            { id: 28, name: "Botella con Compartimento", cat: "termos", price: "$190", desc: "Para guardar llaves o snacks." },
+            { id: 29, name: "Termo Minimalista Mate", cat: "termos", price: "$300", desc: "Acabado suave al tacto." },
+            { id: 30, name: "Kit 5 Sellos de Silicón", cat: "termos", price: "$50", desc: "Repuestos para tapas." },
+            { id: 31, name: "Funda Térmica de Tela", cat: "termos", price: "$75", desc: "Con cordón ajustable y bolsillo." },
+            { id: 32, name: "Termo Estampado Geométrico", cat: "termos", price: "$270", desc: "Doble pared con patrón moderno." },
+            { id: 33, name: "Vaso Cerveza con Aislamiento", cat: "termos", price: "$190", desc: "Mantiene la cerveza fría." },
+            { id: 34, name: "Protector de Fondo 'Estrella'", cat: "termos", price: "$70", desc: "Boot de silicón de diseño." },
+            { id: 35, name: "Popote de Vidrio Borosilicato", cat: "termos", price: "$50", desc: "Ecológico y fácil de limpiar." },
+            { id: 36, name: "Tapa para Jugo Detox 1L", cat: "termos", price: "$60", desc: "Con filtro integrado." },
+            { id: 37, name: "Kit para Personalizar Termo", cat: "termos", price: "$140", desc: "Incluye stickers de vinilo." },
+            { id: 38, name: "Termo Viajero con Asa Grande", cat: "termos", price: "$330", desc: "Capacidad 1.2L, resistente." },
+            { id: 39, name: "Tapón Deportivo con Pitorro", cat: "termos", price: "$70", desc: "Ideal para el gimnasio." },
+            { id: 40, name: "Charm de Fruta (Varias)", cat: "termos", price: "$45", desc: "Para decorar tu popote." },
+            { id: 41, name: "Termo Metálico Color Neón", cat: "termos", price: "$260", desc: "Llama la atención, 750ml." },
+            { id: 42, name: "Bolsa Reutilizable Porta Termo", cat: "termos", price: "$80", desc: "Diseño tote de lona." },
+            { id: 43, name: "Botella Plegable de Silicón", cat: "termos", price: "$170", desc: "Ahorra espacio al guardarse." },
+            { id: 44, name: "Tapa de Bambú para Frío", cat: "termos", price: "$70", desc: "Sello hermético ecológico." },
+            { id: 45, name: "Termo de Diseño con Patrón Mármol", cat: "termos", price: "$310", desc: "Acabado brillante de lujo." },
+            { id: 46, name: "Correa para Termo Ajustable", cat: "termos", price: "$110", desc: "Con bolsillo para celular." },
+            { id: 47, name: "Popote con Filtro de Carbón", cat: "termos", price: "$85", desc: "Mejora el sabor del agua." },
+            { id: 48, name: "Boot de Silicón con Patrón", cat: "termos", price: "$85", desc: "Para termos grandes." },
+            { id: 49, name: "Termo 500ml Color Pastel", cat: "termos", price: "$240", desc: "Tapa de rosca segura." },
+            { id: 50, name: "Tapa 'Gato' 3D", cat: "termos", price: "$50", desc: "Diseño para amantes de los felinos." },
+            
+            // IDs 51-100: Bisutería (Ella)
+            { id: 51, name: "Aretes 'Perla Río'", cat: "bisuteria", price: "$120", desc: "Elegancia clásica con baño de oro." },
+            { id: 52, name: "Set Collar+Aretes Zirconia", cat: "bisuteria", price: "$280", desc: "Brillo sutil para eventos de noche." },
+            { id: 53, name: "Brazalete Rígido Dorado", cat: "bisuteria", price: "$150", desc: "Ajustable y minimalista." },
+            { id: 54, name: "Diadema Nudo Terciopelo", cat: "bisuteria", price: "$85", desc: "Accesorio cabello tendencia." },
+            { id: 55, name: "Broches 'Cristal' (Set)", cat: "bisuteria", price: "$60", desc: "Set de 3 broches decorativos." },
+            { id: 56, name: "Collar Capas (Layering)", cat: "bisuteria", price: "$180", desc: "Tres cadenas unidas en un broche." },
+            { id: 57, name: "Arracadas Chunky Gold", cat: "bisuteria", price: "$110", desc: "Ligeras y vistosas." },
+            { id: 58, name: "Pulsera Eslabones", cat: "bisuteria", price: "$130", desc: "Acero inoxidable dorado." },
+            { id: 59, name: "Scrunchie Seda", cat: "bisuteria", price: "$40", desc: "Cuida tu cabello sin trozarlo." },
+            { id: 60, name: "Choker de Piedras", cat: "bisuteria", price: "$140", desc: "Piedras naturales facetadas." },
+            { id: 61, name: "Aretes Trepadores", cat: "bisuteria", price: "$95", desc: "Diseño de hoja que sube por la oreja." },
+            { id: 62, name: "Anillo Ajustable 'Serpiente'", cat: "bisuteria", price: "$100", desc: "Detalles en ojos verdes." },
+            { id: 63, name: "Collar Inicial Grande", cat: "bisuteria", price: "$160", desc: "Acero inoxidable." },
+            { id: 64, name: "Tobillera Cadena Fina", cat: "bisuteria", price: "$80", desc: "Delicada para sandalias." },
+            { id: 65, name: "Pasadores Perlas", cat: "bisuteria", price: "$50", desc: "Ideal para peinados recogidos." },
+            { id: 66, name: "Huggies con Dije Cruz", cat: "bisuteria", price: "$110", desc: "Pequeñas argollas con movimiento." },
+            { id: 67, name: "Pulsera Tenis (Zirconias)", cat: "bisuteria", price: "$220", desc: "Brillo total en tu muñeca." },
+            { id: 68, name: "Lazos para Cabello", cat: "bisuteria", price: "$45", desc: "Estilo Coquette." },
+            { id: 69, name: "Maxi Aretes Flor", cat: "bisuteria", price: "$130", desc: "Resina ligera colores pastel." },
+            { id: 70, name: "Cadenita Lentes", cat: "bisuteria", price: "$90", desc: "Para no perder tus gafas." },
+            { id: 71, name: "Collar con Dije Corazón", cat: "bisuteria", price: "$140", desc: "Acero en tono plateado." },
+            { id: 72, name: "Set 4 Anillos Minimalistas", cat: "bisuteria", price: "$160", desc: "Ideales para combinar." },
+            { id: 73, name: "Pendientes Largos Borla", cat: "bisuteria", price: "$105", desc: "Para un look bohemio." },
+            { id: 74, name: "Brazalete con Gemas Color", cat: "bisuteria", price: "$190", desc: "Baño de rodio con piedras." },
+            { id: 75, name: "Broche Cabello Plumas", cat: "bisuteria", price: "$75", desc: "Accesorio elegante para bodas." },
+            { id: 76, name: "Gargantilla Tipo Tatuaje", cat: "bisuteria", price: "$50", desc: "Clásico de los 90s." },
+            { id: 77, name: "Aretes Sol y Luna Asimétricos", cat: "bisuteria", price: "$120", desc: "Diseño moderno y original." },
+            { id: 78, name: "Pulsera Cadena Gruesa", cat: "bisuteria", price: "$140", desc: "Estilo 'chunky' en plata envejecida." },
+            { id: 79, name: "Pinza Grande para Cabello", cat: "bisuteria", price: "$65", desc: "En color carey, sujeta todo el cabello." },
+            { id: 80, name: "Collar Dije Mariposa", cat: "bisuteria", price: "$90", desc: "Fino y delicado." },
+            { id: 81, name: "Set 6 Mini Argollas", cat: "bisuteria", price: "$180", desc: "Para perforaciones múltiples." },
+            { id: 82, name: "Anillo Tipo Sello Inicial", cat: "bisuteria", price: "$130", desc: "Estilo vintage, personalizable." },
+            { id: 83, name: "Brazalete Cadena Cúbica", cat: "bisuteria", price: "$160", desc: "Diseño geométrico." },
+            { id: 84, name: "Diadema con Pedrería", cat: "bisuteria", price: "$110", desc: "Ideal para un toque de brillo." },
+            { id: 85, name: "Ear Cuff de Zirconias", cat: "bisuteria", price: "$70", desc: "No necesita perforación." },
+            { id: 86, name: "Collar de Cuarzo Rosa", cat: "bisuteria", price: "$210", desc: "Piedra natural de amor incondicional." },
+            { id: 87, name: "Pulsera de Cuentas de Cristal", cat: "bisuteria", price: "$95", desc: "Brillo sutil, cierre ajustable." },
+            { id: 88, name: "Set Pasadores de Colores", cat: "bisuteria", price: "$40", desc: "Para crear looks divertidos." },
+            { id: 89, name: "Aretes Hoja Calada", cat: "bisuteria", price: "$85", desc: "Diseño orgánico ligero." },
+            { id: 90, name: "Tobillera con Campanitas", cat: "bisuteria", price: "$100", desc: "Sonido delicado al caminar." },
+            { id: 91, name: "Choker Piel Sintética", cat: "bisuteria", price: "$65", desc: "Estilo rockero con remaches." },
+            { id: 92, name: "Anillo Cruzado 'X'", cat: "bisuteria", price: "$80", desc: "Bañado en oro, diseño moderno." },
+            { id: 93, name: "Collar Y-Shape", cat: "bisuteria", price: "$170", desc: "Cae en cascada sobre el pecho." },
+            { id: 94, name: "Scrunchie Organza Gigante", cat: "bisuteria", price: "$50", desc: "Volumen para la coleta." },
+            { id: 95, name: "Set 3 Brazaletes Delgados", cat: "bisuteria", price: "$150", desc: "Para llevar juntos o separados." },
+            { id: 96, name: "Aretes Stud Estrella", cat: "bisuteria", price: "$45", desc: "Pequeños y discretos." },
+            { id: 97, name: "Pulsera Hilo y Dijes", cat: "bisuteria", price: "$70", desc: "Diseño personalizable." },
+            { id: 98, name: "Broche Cabello Terciopelo", cat: "bisuteria", price: "$55", desc: "Pinza tipo banana cubierta." },
+            { id: 99, name: "Collar Dije Símbolo Infinito", cat: "bisuteria", price: "$110", desc: "Regalo romántico." },
+            { id: 100, name: "Set Arracadas y Huggies", cat: "bisuteria", price: "$200", desc: "Combinación de 4 pares." },
+
+            // IDs 101-150: Artesanal & Protección
+            { id: 101, name: "Pulsera 7 Nudos Roja", cat: "artesanal", price: "$50", desc: "Hilo rojo de protección contra envidia." },
+            { id: 102, name: "Decenario Tejido", cat: "artesanal", price: "$60", desc: "Nudos franciscanos ajustables." },
+            { id: 103, name: "Pulsera Ojo Turco Murano", cat: "artesanal", price: "$85", desc: "Cuentas de cristal soplado." },
+            { id: 104, name: "Medalla San Benito", cat: "artesanal", price: "$120", desc: "Montada en pulsera tejida." },
+            { id: 105, name: "Tobillera Caracoles", cat: "artesanal", price: "$70", desc: "Estilo playero tejido a mano." },
+            { id: 106, name: "Llavero 'Macramé Boho'", cat: "artesanal", price: "$90", desc: "Algodón natural y gancho dorado." },
+            { id: 107, name: "Identificador Mochila", cat: "artesanal", price: "$80", desc: "Personalizado con nombre (letras)." },
+            { id: 108, name: "Strap Celular 'Happy'", cat: "artesanal", price: "$100", desc: "Caritas felices y cuentas de colores." },
+            { id: 109, name: "Pulsera Hilo Negro", cat: "artesanal", price: "$50", desc: "Protección discreta unisex." },
+            { id: 110, name: "Japamala 108 Cuentas", cat: "artesanal", price: "$250", desc: "Madera y borla para meditación." },
+            { id: 111, name: "Colgante Retrovisor Auto", cat: "artesanal", price: "$110", desc: "Ángel de la guarda tejido." },
+            { id: 112, name: "Pulsera 'Mejores Amigas'", cat: "artesanal", price: "$100", desc: "Set de 2 pulseras conectadas." },
+            { id: 113, name: "Llavero Pompones", cat: "artesanal", price: "$75", desc: "Colorido estilo mexicano." },
+            { id: 114, name: "Pulsera Chakras", cat: "artesanal", price: "$120", desc: "7 piedras naturales energéticas." },
+            { id: 115, name: "Phone Strap 'Evil Eye'", cat: "artesanal", price: "$95", desc: "Protección para tu celular." },
+            { id: 116, name: "Pulsera Ámbar Chiapas", cat: "artesanal", price: "$180", desc: "Ámbar auténtico certificado." },
+            { id: 117, name: "Gargantilla Chaquira", cat: "artesanal", price: "$130", desc: "Diseño huichol geométrico." },
+            { id: 118, name: "Pulsera Hilo Rojo Bebé", cat: "artesanal", price: "$40", desc: "Ajustable para recién nacido." },
+            { id: 119, name: "Llavero Inicial Resina", cat: "artesanal", price: "$100", desc: "Encapsulado de flores reales." },
+            { id: 120, name: "Tobillera Hilo Encerado", cat: "artesanal", price: "$50", desc: "Resistente al agua." },
+            { id: 121, name: "Pulsera de Cuarzo Amatista", cat: "artesanal", price: "$130", desc: "Piedra de tranquilidad y sabiduría." },
+            { id: 122, name: "Sahumerio de Salvia Blanca", cat: "artesanal", price: "$90", desc: "Para limpieza energética del hogar." },
+            { id: 123, name: "Atrapasueños Pequeño", cat: "artesanal", price: "$150", desc: "Tejido a mano con plumas naturales." },
+            { id: 124, name: "Collar Símbolo Om", cat: "artesanal", price: "$110", desc: "Pendente de metal, hilo negro." },
+            { id: 125, name: "Pulsera Piedra Volcánica", cat: "artesanal", price: "$80", desc: "Difusor de aceites esenciales natural." },
+            { id: 126, name: "Amuleto Tetragramatón", cat: "artesanal", price: "$140", desc: "Protección muy poderosa." },
+            { id: 127, name: "Llavero Bordado Tenango", cat: "artesanal", price: "$120", desc: "Hecho por artesanos de Hidalgo." },
+            { id: 128, name: "Pulsera Árbol de la Vida", cat: "artesanal", price: "$95", desc: "Dije redondo con cuentas de colores." },
+            { id: 129, name: "Incienso Artesanal (Mix)", cat: "artesanal", price: "$60", desc: "Paquete de 10 varitas, diferentes aromas." },
+            { id: 130, name: "Llavero de Piel Tejido", cat: "artesanal", price: "$130", desc: "Con inicial grabada." },
+            { id: 131, name: "Collar Nudos Chinos", cat: "artesanal", price: "$70", desc: "Diseño minimalista." },
+            { id: 132, name: "Pulsera Ojo de Tigre", cat: "artesanal", price: "$110", desc: "Piedra de fuerza y protección." },
+            { id: 133, name: "Tira de Pompones Decorativa", cat: "artesanal", price: "$150", desc: "Para el hogar o mochila." },
+            { id: 134, name: "Colgante Feng Shui Monedas", cat: "artesanal", price: "$85", desc: "Para la prosperidad." },
+            { id: 135, name: "Pulsera de Hueso Tallado", cat: "artesanal", price: "$160", desc: "Con cuentas de coco." },
+            { id: 136, name: "Separador de Libros Macramé", cat: "artesanal", price: "$65", desc: "Con borla y cuenta de madera." },
+            { id: 137, name: "Llavero Inicial Piedras", cat: "artesanal", price: "$100", desc: "Hecho a mano con gemas." },
+            { id: 138, name: "Pulsera Hilo Símbolo Paz", cat: "artesanal", price: "$50", desc: "Ajustable, unisex." },
+            { id: 139, name: "Juego de Amuletos Coche", cat: "artesanal", price: "$180", desc: "Piedras y cuarzos para el auto." },
+            { id: 140, name: "Collar Diente de Tiburón Falso", cat: "artesanal", price: "$90", desc: "Estilo surfista, cordón de cuero." },
+            { id: 141, name: "Pulsera Turquesa", cat: "artesanal", price: "$120", desc: "Piedra de la amistad y felicidad." },
+            { id: 142, name: "Aretes de Chaquira Largos", cat: "artesanal", price: "$140", desc: "Diseño tradicional geométrico." },
+            { id: 143, name: "Tapete Macramé Mini", cat: "artesanal", price: "$220", desc: "Decoración de pared bohemia." },
+            { id: 144, name: "Dije de Obsidiana", cat: "artesanal", price: "$150", desc: "Piedra protectora, collar ajustable." },
+            { id: 145, name: "Kit Limpieza Energética", cat: "artesanal", price: "$250", desc: "Salvia, palo santo y vela." },
+            { id: 146, name: "Pulsera Cuarzo Cristal", cat: "artesanal", price: "$100", desc: "Piedra maestra de sanación." },
+            { id: 147, name: "Llavero Mini Cactus Tejido", cat: "artesanal", price: "$60", desc: "Estilo amigurumi." },
+            { id: 148, name: "Set 2 Pulseras Pareja Ying-Yang", cat: "artesanal", price: "$110", desc: "Símbolo de equilibrio." },
+            { id: 149, name: "Tobillera Cuentas de Madera", cat: "artesanal", price: "$55", desc: "Elástica, look natural." },
+            { id: 150, name: "Rosario de Semillas", cat: "artesanal", price: "$180", desc: "Hecho a mano, cuentas ligeras." },
+
+            // IDs 151-200: Cuidado Personal
+            { id: 151, name: "Gel Antibacterial Pocket", cat: "cuidado", price: "$35", desc: "Aroma lavanda, funda de silicón." },
+            { id: 152, name: "Crema Manos Karité", cat: "cuidado", price: "$60", desc: "Hidratación profunda 30ml." },
+            { id: 153, name: "Body Mist 'Vainilla'", cat: "cuidado", price: "$120", desc: "Fragancia ligera para el día." },
+            { id: 154, name: "Bálsamo Labial Orgánico", cat: "cuidado", price: "$45", desc: "Sabor menta, sin petrolatos." },
+            { id: 155, name: "Jabón Artesanal Avena", cat: "cuidado", price: "$55", desc: "Exfoliante suave para cuerpo." },
+            { id: 156, name: "Espejo de Bolsillo", cat: "cuidado", price: "$40", desc: "Doble aumento, diseño floral." },
+            { id: 157, name: "Loción Corporal 'Coco'", cat: "cuidado", price: "$110", desc: "Humectación rápida absorción." },
+            { id: 158, name: "Set Spa en Casa", cat: "cuidado", price: "$200", desc: "Incluye bomba de baño y vela." },
+            { id: 159, name: "Cepillo Bambú Cabello", cat: "cuidado", price: "$90", desc: "Ecológico y anti-frizz." },
+            { id: 160, name: "Antifaz para Dormir", cat: "cuidado", price: "$70", desc: "Satín suave para descanso." },
+            { id: 161, name: "Roller Facial de Jade", cat: "cuidado", price: "$180", desc: "Ayuda a desinflamar y tonificar." },
+            { id: 162, name: "Toalla Desmaquillante Reutilizable", cat: "cuidado", price: "$80", desc: "Solo necesita agua." },
+            { id: 163, name: "Mascarilla Facial Carbón Activado", cat: "cuidado", price: "$90", desc: "Limpieza profunda de poros." },
+            { id: 164, name: "Shampoo Sólido Lavanda", cat: "cuidado", price: "$130", desc: "Ecológico, sin sulfatos." },
+            { id: 165, name: "Cepillo Dientes Bambú (Set)", cat: "cuidado", price: "$70", desc: "Cerdas suaves, 4 unidades." },
+            { id: 166, name: "Bolsa de Agua Caliente", cat: "cuidado", price: "$100", desc: "Para aliviar dolores musculares." },
+            { id: 167, name: "Aceite Esencial de Menta", cat: "cuidado", price: "$150", desc: "Para aromaterapia y difusor." },
+            { id: 168, name: "Piedra Pómez Volcánica", cat: "cuidado", price: "$45", desc: "Para exfoliación de pies." },
+            { id: 169, name: "Banda para el Cabello Spa", cat: "cuidado", price: "$50", desc: "Sujeta el cabello al lavar la cara." },
+            { id: 170, name: "Esmalte de Uñas Vegano", cat: "cuidado", price: "$85", desc: "Color rojo clásico." },
+            { id: 171, name: "Suero Facial con Vitamina C", cat: "cuidado", price: "$230", desc: "Ilumina y previene manchas." },
+            { id: 172, name: "Bomba de Baño Aromática", cat: "cuidado", price: "$70", desc: "Efervescente, aroma a rosas." },
+            { id: 173, name: "Mini Difusor de Aromas USB", cat: "cuidado", price: "$190", desc: "Para oficina o coche." },
+            { id: 174, name: "Guante Exfoliante Corporal", cat: "cuidado", price: "$40", desc: "Para usar bajo la ducha." },
+            { id: 175, name: "Bálsamo Labial con Color", cat: "cuidado", price: "$60", desc: "Hidratación y un toque de color." },
+            { id: 176, name: "Vela de Soja 'Bosque'", cat: "cuidado", price: "$140", desc: "Aroma a pino y sándalo, mecha de madera." },
+            { id: 177, name: "Peine de Dientes Anchos", cat: "cuidado", price: "$50", desc: "Ideal para cabello rizado/húmedo." },
+            { id: 178, name: "Colonia Corporal Cítrica", cat: "cuidado", price: "$160", desc: "Fórmula fresca y revitalizante." },
+            { id: 179, name: "Kit de Manicura Básico", cat: "cuidado", price: "$110", desc: "Cortauñas, lima, pinzas en estuche." },
+            { id: 180, name: "Manta Térmica Ojos", cat: "cuidado", price: "$120", desc: "Rellena de semillas, para calentar." },
+            { id: 181, name: "Juego de Esponjas de Maquillaje", cat: "cuidado", price: "$75", desc: "3 piezas para difuminar." },
+            { id: 182, name: "Mascarilla de Cabello Aguacate", cat: "cuidado", price: "$100", desc: "Reparación profunda." },
+            { id: 183, name: "Crema de Noche Anti-Edad", cat: "cuidado", price: "$280", desc: "Con colágeno y retinol." },
+            { id: 184, name: "Set 4 Brochas de Maquillaje", cat: "cuidado", price: "$150", desc: "Para rostro y ojos." },
+            { id: 185, name: "Cojín Cervical Ergonómico", cat: "cuidado", price: "$190", desc: "Para viajes o descanso." },
+            { id: 186, name: "Jabón Líquido Corporal Miel", cat: "cuidado", price: "$130", desc: "Suave e hidratante." },
+            { id: 187, name: "Kit Parches para Ojos", cat: "cuidado", price: "$90", desc: "De hidrogel con ácido hialurónico." },
+            { id: 188, name: "Vaporizador Facial Portátil", cat: "cuidado", price: "$250", desc: "Abre poros para limpieza." },
+            { id: 189, name: "Protector Solar Facial SPF50", cat: "cuidado", price: "$170", desc: "Fórmula ligera y no grasosa." },
+            { id: 190, name: "Bálsamo Multifuncional Lavanda", cat: "cuidado", price: "$80", desc: "Para labios, codos o rodillas." },
+            { id: 191, name: "Lima de Uñas de Cristal", cat: "cuidado", price: "$65", desc: "Sella la uña y previene quiebres." },
+            { id: 192, name: "Toalla para Cabello de Microfibra", cat: "cuidado", price: "$95", desc: "Reduce el tiempo de secado." },
+            { id: 193, name: "Cepillo Secador de Aire Caliente", cat: "cuidado", price: "$350", desc: "Estiliza y seca a la vez." },
+            { id: 194, name: "Sales de Baño Rosas y Menta", cat: "cuidado", price: "$110", desc: "Relajantes y aromáticas." },
+            { id: 195, name: "Bolsa de Cosméticos de Viaje", cat: "cuidado", price: "$140", desc: "Con múltiples compartimentos." },
+            { id: 196, name: "Masajeador de Cuero Cabelludo", cat: "cuidado", price: "$55", desc: "Promueve la circulación." },
+            { id: 197, name: "Guasha de Cuarzo Rosa", cat: "cuidado", price: "$160", desc: "Para drenaje linfático facial." },
+            { id: 198, name: "Tónico Facial de Rosas", cat: "cuidado", price: "$120", desc: "Refresca y equilibra el pH." },
+            { id: 199, name: "Crema para Pies Anti-Grietas", cat: "cuidado", price: "$90", desc: "Con urea y manteca de cacao." },
+            { id: 200, name: "Set Regalo Aroma Therapy", cat: "cuidado", price: "$290", desc: "Vela y aceite esencial relajante." },
+
+            // IDs 201-250: Tazas
+            { id: 201, name: "Taza 'Boss Lady'", cat: "tazas", price: "$120", desc: "Cerámica acabado mármol." },
+            { id: 202, name: "Taza Mágica (Cambia)", cat: "tazas", price: "$150", desc: "Revela mensaje con agua caliente." },
+            { id: 203, name: "Taza Inicial Dorada", cat: "tazas", price: "$130", desc: "Personalizada minimalista." },
+            { id: 204, name: "Taza con Tapa y Cuchara", cat: "tazas", price: "$180", desc: "Set completo para oficina." },
+            { id: 205, name: "Taza Mensaje Positivo", cat: "tazas", price: "$110", desc: "'Hoy es un gran día'." },
+            { id: 206, name: "Taza 'Gato Negro' 3D", cat: "tazas", price: "$140", desc: "Con relieve de orejas." },
+            { id: 207, name: "Taza para Pareja 'Mr. & Mrs.'", cat: "tazas", price: "$250", desc: "Set de dos con detalles en oro." },
+            { id: 208, name: "Juego de Tazas de Café (4pzas)", cat: "tazas", price: "$320", desc: "Diseño moderno, aptas para lavavajillas." },
+            { id: 209, name: "Taza de Cristal con Popote", cat: "tazas", price: "$160", desc: "Ideal para bebidas frías." },
+            { id: 210, name: "Taza con Base de Corcho", cat: "tazas", price: "$135", desc: "Antideslizante, protege tu escritorio." },
+            { id: 211, name: "Taza Estilo Retro Puntos", cat: "tazas", price: "$100", desc: "Colores pastel, cerámica gruesa." },
+            { id: 212, name: "Taza de Viaje Reutilizable", cat: "tazas", price: "$190", desc: "Con tapa hermética de silicón." },
+            { id: 213, name: "Taza con Diseño de Monstruo", cat: "tazas", price: "$150", desc: "Divertida, ideal para niños." },
+            { id: 214, name: "Taza Metálica Esmaltada", cat: "tazas", price: "$90", desc: "Estilo camping, irrompible." },
+            { id: 215, name: "Taza para Sopas con Asa Doble", cat: "tazas", price: "$110", desc: "Capacidad extra grande." },
+            { id: 216, name: "Taza de Cerámica Rústica", cat: "tazas", price: "$170", desc: "Acabado artesanal, color tierra." },
+            { id: 217, name: "Set 2 Tazas con Plato", cat: "tazas", price: "$280", desc: "Para té o café de la tarde." },
+            { id: 218, name: "Taza Termo de Vidrio Doble", cat: "tazas", price: "$160", desc: "Mantiene la temperatura sin quemar la mano." },
+            { id: 219, name: "Taza con Dije Colgante", cat: "tazas", price: "$130", desc: "Con accesorio decorativo en el asa." },
+            { id: 220, name: "Taza Minimalista Blanca Mate", cat: "tazas", price: "$120", desc: "Diseño nórdico, sin adornos." },
+            { id: 221, name: "Taza con Frase Motivacional", cat: "tazas", price: "$110", desc: "'Be Happy', letra cursiva." },
+            { id: 222, name: "Taza de Navidad (Diseño Reno)", cat: "tazas", price: "$140", desc: "Edición limitada de invierno." },
+            { id: 223, name: "Set Taza y Coaster de Bambú", cat: "tazas", price: "$190", desc: "Ecológico y elegante." },
+            { id: 224, name: "Taza Geométrico Colores", cat: "tazas", price: "$150", desc: "Patrón de triángulos y tonos vivos." },
+            { id: 225, name: "Taza con Borde Dorado", cat: "tazas", price: "$170", desc: "Detalle de lujo en el borde." },
+            { id: 226, name: "Taza de Cerámica Negra Mate", cat: "tazas", price: "$130", desc: "Estilo moderno y sofisticado." },
+            { id: 227, name: "Taza de Viaje con Mosquetón", cat: "tazas", price: "$150", desc: "Ideal para mochileros." },
+            { id: 228, name: "Taza con Diseño de Flores Acuarela", cat: "tazas", price: "$120", desc: "Diseño artístico y delicado." },
+            { id: 229, name: "Taza para Sublimar (Blanca)", cat: "tazas", price: "$90", desc: "Lista para tu diseño." },
+            { id: 230, name: "Taza Forma de Corazón", cat: "tazas", price: "$160", desc: "Perfecta para regalar en San Valentín." },
+            { id: 231, name: "Taza Estilo Esmerilado", cat: "tazas", price: "$100", desc: "Acabado translúcido." },
+            { id: 232, name: "Taza con Cuchara en el Asa", cat: "tazas", price: "$140", desc: "Espacio para guardar la cuchara." },
+            { id: 233, name: "Taza Gigante para Cereal/Sopa", cat: "tazas", price: "$190", desc: "Capacidad de 700ml." },
+            { id: 234, name: "Taza de Vidrio Templado", cat: "tazas", price: "$110", desc: "Resistente a choques térmicos." },
+            { id: 235, name: "Set 6 Tazas para Espresso", cat: "tazas", price: "$280", desc: "Pequeñas, con platitos a juego." },
+            { id: 236, name: "Taza 'I Love Coffee'", cat: "tazas", price: "$120", desc: "Letras en relieve." },
+            { id: 237, name: "Taza con Patrón de Rayas Náuticas", cat: "tazas", price: "$130", desc: "Colores azul y blanco." },
+            { id: 238, name: "Taza de Cerámica Azul Cobalto", cat: "tazas", price: "$150", desc: "Esmalte vibrante." },
+            { id: 239, name: "Taza con Tapa de Figura", cat: "tazas", price: "$170", desc: "Diseño de conejo en la tapa." },
+            { id: 240, name: "Taza Termo con Sensor Temperatura", cat: "tazas", price: "$250", desc: "Muestra la temperatura en la tapa." },
+            { id: 241, name: "Taza de Arcilla Roja Tradicional", cat: "tazas", price: "$100", desc: "Estilo mexicano artesanal." },
+            { id: 242, name: "Taza con Diseño de Cámara Foto", cat: "tazas", price: "$140", desc: "Parece el lente de una cámara." },
+            { id: 243, name: "Taza con Infusor Metálico", cat: "tazas", price: "$160", desc: "Para té, con rejilla fina." },
+            { id: 244, name: "Taza de Colores Surtidos (6pzas)", cat: "tazas", price: "$390", desc: "Set para toda la familia." },
+            { id: 245, name: "Taza con Agarre de Goma", cat: "tazas", price: "$110", desc: "Antideslizante para la oficina." },
+            { id: 246, name: "Taza de Cerámica Texturizada", cat: "tazas", price: "$130", desc: "Acabado rugoso agradable al tacto." },
+            { id: 247, name: "Taza con Dije de Nota Musical", cat: "tazas", price: "$120", desc: "Para amantes de la música." },
+            { id: 248, name: "Taza Jumbo para Caldo", cat: "tazas", price: "$180", desc: "Capacidad extra grande, con dos asas." },
+            { id: 249, name: "Taza con Diseño de Planetas", cat: "tazas", price: "$140", desc: "Temática espacial." },
+            { id: 250, name: "Taza 'Keep Calm' con Corona", cat: "tazas", price: "$120", desc: "Estilo icónico de mensaje." },
+
+            // IDs 251-300: Papelería
+            { id: 251, name: "Bolígrafo 'Diamante'", cat: "papeleria", price: "$40", desc: "Punta fina, tinta negra." },
+            { id: 252, name: "Set Stickers 'Agenda'", cat: "papeleria", price: "$35", desc: "Para planificar tu semana." },
+            { id: 253, name: "Lápiz Infinito", cat: "papeleria", price: "$50", desc: "No necesita sacapuntas, dura años." },
+            { id: 254, name: "Libreta Pasta Dura", cat: "papeleria", price: "$120", desc: "Hojas punteadas (Bullet Journal)." },
+            { id: 255, name: "Marcatextos Pastel (Set)", cat: "papeleria", price: "$80", desc: "6 colores suaves." },
+            { id: 256, name: "Washi Tape Set", cat: "papeleria", price: "$45", desc: "Cintas decorativas." },
+            { id: 257, name: "Post-it Formas", cat: "papeleria", price: "$25", desc: "Notas adhesivas corazón/estrella." },
+            { id: 258, name: "Lapicera Transparente", cat: "papeleria", price: "$60", desc: "Minimalista, ves todo dentro." },
+            { id: 259, name: "Planeador Semanal", cat: "papeleria", price: "$90", desc: "Block de escritorio desprender." },
+            { id: 260, name: "Clips Decorados", cat: "papeleria", price: "$30", desc: "Set de 5 clips con figuras." },
+            { id: 261, name: "Sellos de Goma (Set)", cat: "papeleria", price: "$110", desc: "Para decorar libretas." },
+            { id: 262, name: "Perforadora de Figuras", cat: "papeleria", price: "$70", desc: "Ideal para manualidades." },
+            { id: 263, name: "Libreta de Bolsillo 'Moleskine'", cat: "papeleria", price: "$150", desc: "Tapa blanda, 100 hojas." },
+            { id: 264, name: "Grapadora Mini Kawaii", cat: "papeleria", price: "$50", desc: "Diseño de animalito." },
+            { id: 265, name: "Organizador de Escritorio", cat: "papeleria", price: "$200", desc: "Acrílico, 4 compartimentos." },
+            { id: 266, name: "Set 12 Plumas de Gel", cat: "papeleria", price: "$90", desc: "Colores variados, punta 0.5mm." },
+            { id: 267, name: "Caja de Clips Magnética", cat: "papeleria", price: "$40", desc: "Dispensa clips fácilmente." },
+            { id: 268, name: "Carpeta de Documentos A4", cat: "papeleria", price: "$85", desc: "Con cierre de botón, varios colores." },
+            { id: 269, name: "Libreta Anillada Kraft", cat: "papeleria", price: "$60", desc: "Hojas lisas, 80g." },
+            { id: 270, name: "Tijeras de Precisión", cat: "papeleria", price: "$75", desc: "Punta fina, para detalles." },
+            { id: 271, name: "Set Regla y Escuadras", cat: "papeleria", price: "$55", desc: "Para dibujo técnico." },
+            { id: 272, name: "Cinta Adhesiva Decorada", cat: "papeleria", price: "$35", desc: "Con diseño de unicornios." },
+            { id: 273, name: "Borrador en Forma de Sushi", cat: "papeleria", price: "$45", desc: "Juguetón y coleccionable." },
+            { id: 274, name: "Agenda 2026 Diaria", cat: "papeleria", price: "$180", desc: "Diseño floral, cubierta de tela." },
+            { id: 275, name: "Etiquetas Adhesivas Pizarrón", cat: "papeleria", price: "$60", desc: "Reutilizables con gis líquido." },
+            { id: 276, name: "Set de Tintas para Estilográfica", cat: "papeleria", price: "$130", desc: "5 colores diferentes." },
+            { id: 277, name: "Libreta de Viajes (Passport)", cat: "papeleria", price: "$90", desc: "Espacios para planear y documentar." },
+            { id: 278, name: "Cinta Correctora Creativa", cat: "papeleria", price: "$40", desc: "Aplica patrones de corrección." },
+            { id: 279, name: "Set Pinceles para Lettering", cat: "papeleria", price: "$160", desc: "Puntas flexibles y de fieltro." },
+            { id: 280, name: "Clips Binder Gigantes", cat: "papeleria", price: "$50", desc: "Para sujetar grandes volúmenes de hojas." },
+            { id: 281, name: "Sacapuntas Eléctrico", cat: "papeleria", price: "$190", desc: "Rápido y automático." },
+            { id: 282, name: "Post-it Grande para Monitor", cat: "papeleria", price: "$35", desc: "Se pega en el lateral de la pantalla." },
+            { id: 283, name: "Funda para Laptop de Neopreno", cat: "papeleria", price: "$170", desc: "Diseño minimalista." },
+            { id: 284, name: "Set de Sobres de Colores", cat: "papeleria", price: "$70", desc: "50 piezas tamaño carta." },
+            { id: 285, name: "Diario de Gratitud", cat: "papeleria", price: "$150", desc: "Con prompts para empezar." },
+            { id: 286, name: "Lápices de Colores Acuarelables", cat: "papeleria", price: "$220", desc: "Set de 24, caja metálica." },
+            { id: 287, name: "Cutter de Precisión", cat: "papeleria", price: "$60", desc: "Ideal para cortar curvas." },
+            { id: 288, name: "Libreta con Candado (Secreto)", cat: "papeleria", price: "$140", desc: "Para guardar tus ideas." },
+            { id: 289, name: "Kit de Resaltadores Líquidos", cat: "papeleria", price: "$90", desc: "6 colores brillantes." },
+            { id: 290, name: "Portapapeles Acrílico", cat: "papeleria", price: "$110", desc: "Con clip dorado." },
+            { id: 291, name: "Stickers 3D Burbuja (Set)", cat: "papeleria", price: "$40", desc: "De animalitos." },
+            { id: 292, name: "Bolígrafo Tinta Borrable", cat: "papeleria", price: "$50", desc: "Escribe y borra sin ensuciar." },
+            { id: 293, name: "Set 10 Ligas para Documentos", cat: "papeleria", price: "$30", desc: "Gruesas y elásticas." },
+            { id: 294, name: "Separadores de Índice", cat: "papeleria", price: "$45", desc: "De plástico, colores neón." },
+            { id: 295, name: "Papel de Regalo 'Kraft'", cat: "papeleria", price: "$75", desc: "Rollos de 5 metros." },
+            { id: 296, name: "Goma de Borrar de Barra", cat: "papeleria", price: "$20", desc: "Para borrar grandes áreas." },
+            { id: 297, name: "Estuche de Fieltro Enrollable", cat: "papeleria", price: "$100", desc: "Protege tus plumas." },
+            { id: 298, name: "Diario de Recetas (Vacío)", cat: "papeleria", price: "$160", desc: "Para escribir tus platos favoritos." },
+            { id: 299, name: "Set Plumas Metálicas", cat: "papeleria", price: "$130", desc: "Para escribir en papel oscuro." },
+            { id: 300, name: "Clip para Cable USB", cat: "papeleria", price: "$25", desc: "Organiza tus cables en el escritorio." },
+
+            // IDs 301-350: Tech & Celulares
+            { id: 301, name: "Soporte 'Astronauta'", cat: "celulares", price: "$70", desc: "Sostiene el cel vertical/horizontal." },
+            { id: 302, name: "Pop Socket Lujo", cat: "celulares", price: "$50", desc: "Acabado tipo piedra ágata." },
+            { id: 303, name: "Funda Audífonos", cat: "celulares", price: "$80", desc: "Silicón protector colores." },
+            { id: 304, name: "Cargador Portátil Mini", cat: "celulares", price: "$150", desc: "Llavero de emergencia." },
+            { id: 305, name: "Anillo Soporte Celular", cat: "celulares", price: "$40", desc: "Metálico, gira 360°." },
+            { id: 306, name: "Cable USB Trenzado 2m", cat: "celulares", price: "$90", desc: "Mayor durabilidad y resistencia." },
+            { id: 307, name: "Protector de Pantalla Cerámico", cat: "celulares", price: "$120", desc: "Flexible, anti-golpes." },
+            { id: 308, name: "Base Carga Inalámbrica", cat: "celulares", price: "$250", desc: "Carga rápida, diseño delgado." },
+            { id: 309, name: "Mini Ventilador USB", cat: "celulares", price: "$60", desc: "Para conectar al celular o laptop." },
+            { id: 310, name: "Lámpara de Anillo para Selfie", cat: "celulares", price: "$130", desc: "3 niveles de brillo, recargable." },
+            { id: 311, name: "Funda Silicona Colores Pastel", cat: "celulares", price: "$80", desc: "Ajuste perfecto, anti-rayas." },
+            { id: 312, name: "Adaptador USB a Tipo C", cat: "celulares", price: "$45", desc: "Para convertir puertos." },
+            { id: 313, name: "Soporte de Coche Magnético", cat: "celulares", price: "$110", desc: "Fácil instalación en rejilla de aire." },
+            { id: 314, name: "Audífonos Inalámbricos TWS", cat: "celulares", price: "$350", desc: "Sonido de alta fidelidad." },
+            { id: 315, name: "Mini Teclado Bluetooth", cat: "celulares", price: "$280", desc: "Portátil, compatible con tablet/celular." },
+            { id: 316, name: "Correa para Audífonos", cat: "celulares", price: "$30", desc: "Antipérdida, silicón flexible." },
+            { id: 317, name: "Limpiador de Pantalla (Spray)", cat: "celulares", price: "$50", desc: "Con paño de microfibra." },
+            { id: 318, name: "Cable Magnético 3 en 1", cat: "celulares", price: "$140", desc: "Para Micro, Tipo C y iPhone." },
+            { id: 319, name: "Power Bank Delgada 5000mAh", cat: "celulares", price: "$220", desc: "Se desliza fácilmente en el bolsillo." },
+            { id: 320, name: "Cargador de Pared 20W PD", cat: "celulares", price: "$180", desc: "Carga rápida para nuevos modelos." },
+            { id: 321, name: "Soporte para Video Llamadas", cat: "celulares", price: "$90", desc: "Ajustable en ángulo y altura." },
+            { id: 322, name: "Protector de Lente de Cámara", cat: "celulares", price: "$60", desc: "Cristal templado HD." },
+            { id: 323, name: "Hub USB 4 Puertos", cat: "celulares", price: "$130", desc: "Expande las conexiones de tu laptop." },
+            { id: 324, name: "Funda Cartera (con tarjetero)", cat: "celulares", price: "$160", desc: "Piel sintética, varios modelos." },
+            { id: 325, name: "Pop Socket Plegable Transparente", cat: "celulares", price: "$50", desc: "Discreto y funcional." },
+            { id: 326, name: "Cable de Audio Auxiliar", cat: "celulares", price: "$70", desc: "Conector 3.5mm." },
+            { id: 327, name: "Batería Externa Solar", cat: "celulares", price: "$300", desc: "Ideal para excursiones." },
+            { id: 328, name: "Mouse Inalámbrico Silencioso", cat: "celulares", price: "$190", desc: "Para trabajo nocturno." },
+            { id: 329, name: "Funda Tipo Bumper Reforzada", cat: "celulares", price: "$110", desc: "Máxima protección contra caídas." },
+            { id: 330, name: "Adaptador de Audífonos para iPhone", cat: "celulares", price: "$90", desc: "De Lightning a 3.5mm." },
+            { id: 331, name: "Cable USB Tipo C a HDMI", cat: "celulares", price: "$180", desc: "Para conectar celular a TV." },
+            { id: 332, name: "Power Bank con Pantalla Digital", cat: "celulares", price: "$250", desc: "Muestra el porcentaje de batería." },
+            { id: 333, name: "Stylus Pen Universal", cat: "celulares", price: "$75", desc: "Punta fina para pantallas táctiles." },
+            { id: 334, name: "Soporte Flexible (Cuello Cisne)", cat: "celulares", price: "$120", desc: "Para cama o escritorio." },
+            { id: 335, name: "Organizador de Cables de Escritorio", cat: "celulares", price: "$50", desc: "Clips adhesivos para sujetar." },
+            { id: 336, name: "Bocina Bluetooth Impermeable", cat: "celulares", price: "$320", desc: "Ideal para la ducha o alberca." },
+            { id: 337, name: "Lente Macro para Celular", cat: "celulares", price: "$150", desc: "Para fotos de primer plano." },
+            { id: 338, name: "Protector de Teclado Silicona", cat: "celulares", price: "$80", desc: "Para laptop 15.6 pulgadas." },
+            { id: 339, name: "Anillo LED para Videoconferencias", cat: "celulares", price: "$170", desc: "Mejora la iluminación." },
+            { id: 340, name: "Funda Anti-Gravedad", cat: "celulares", price: "$100", desc: "Se adhiere a superficies lisas." },
+            { id: 341, name: "Cable Extensor HDMI 2m", cat: "celulares", price: "$90", desc: "Conectores chapados en oro." },
+            { id: 342, name: "Tarjeta de Memoria MicroSD 64GB", cat: "celulares", price: "$200", desc: "Clase 10, alta velocidad." },
+            { id: 343, name: "Cargador Coche Doble USB", cat: "celulares", price: "$110", desc: "Carga dos dispositivos a la vez." },
+            { id: 344, name: "Soporte de Muñeca Ergonómico", cat: "celulares", price: "$60", desc: "Para usar con el ratón." },
+            { id: 345, name: "Kit de Limpieza para AirPods", cat: "celulares", price: "$70", desc: "Cepillos y herramientas especiales." },
+            { id: 346, name: "Funda Transparente con Esquina", cat: "celulares", price: "$80", desc: "A prueba de caídas." },
+            { id: 347, name: "Adaptador de Corriente Universal", cat: "celulares", price: "$150", desc: "Para viajar a diferentes países." },
+            { id: 348, name: "Cable USB Tipo C a C", cat: "celulares", price: "$100", desc: "Para carga rápida PD." },
+            { id: 349, name: "Hub Lector de Tarjetas SD/MicroSD", cat: "celulares", price: "$90", desc: "Conexión USB 3.0." },
+            { id: 350, name: "Soporte para Tablet Universal", cat: "celulares", price: "$130", desc: "Plegable y portátil." },
+
+            // IDs 351-400: Zona KIDS 🦄
+            { id: 351, name: "Pulsera 'Princesa'", cat: "kids", price: "$40", desc: "Cuentas rosas y corona." },
+            { id: 352, name: "Charm para Crocs (Set)", cat: "kids", price: "$60", desc: "Pack 5 figuras superhéroes." },
+            { id: 353, name: "Colgante 'Dino'", cat: "kids", price: "$45", desc: "Collar silicona seguro." },
+            { id: 354, name: "Caja 'Hada Dientes'", cat: "kids", price: "$70", desc: "Madera para guardar dientitos." },
+            { id: 355, name: "Pulsera ID Niños", cat: "kids", price: "$55", desc: "Con teléfono de mamá (cuentas)." },
+            { id: 356, name: "Lazo 'Unicornio'", cat: "kids", price: "$50", desc: "Moño grande con brillos." },
+            { id: 357, name: "Set Pulseras Amigas", cat: "kids", price: "$70", desc: "Para compartir en el recreo." },
+            { id: 358, name: "Reloj Digital Kids", cat: "kids", price: "$150", desc: "Resistente a salpicaduras." },
+            { id: 359, name: "Bolsita 'Crossbody'", cat: "kids", price: "$120", desc: "Forma de animalito." },
+            { id: 360, name: "Diadema Orejas Gato", cat: "kids", price: "$60", desc: "Con lentejuelas reversibles." },
+            { id: 361, name: "Kit 'Arma tu Pulsera'", cat: "kids", price: "$180", desc: "Regalo: Cuentas e hilo elástico." },
+            { id: 362, name: "Lentes de Sol Flex", cat: "kids", price: "$90", desc: "Irrompibles y polarizados." },
+            { id: 363, name: "Collar Ámbar Bebé", cat: "kids", price: "$160", desc: "Certificado, ayuda dentición." },
+            { id: 364, name: "Pinza Cabello 'Pompon'", cat: "kids", price: "$30", desc: "Par de pinzas divertidas." },
+            { id: 365, name: "Botella Agua Kids", cat: "kids", price: "$100", desc: "Plástico libre de BPA." },
+            { id: 366, name: "Llavero Peluche", cat: "kids", price: "$65", desc: "Suave para la mochila." },
+            { id: 367, name: "Calcetas Divertidas", cat: "kids", price: "$45", desc: "Antideslizantes diseños locos." },
+            { id: 368, name: "Set Anillos Juguete", cat: "kids", price: "$50", desc: "Caja corazón con 5 anillitos." },
+            { id: 369, name: "Gorra Bordada Kids", cat: "kids", price: "$110", desc: "Ajustable tamaño niño." },
+            { id: 370, name: "Estuche Escolar", cat: "kids", price: "$95", desc: "Gran capacidad y cierre." },
+            { id: 371, name: "Tatuajes Temporales (Set)", cat: "kids", price: "$35", desc: "Diseños de animales y fantasía." },
+            { id: 372, name: "Termo de Paja con Cuerda", cat: "kids", price: "$130", desc: "Para llevar al parque, 400ml." },
+            { id: 373, name: "Set Ligas de Cabello Color", cat: "kids", price: "$20", desc: "100 piezas sin metal." },
+            { id: 374, name: "Mochila Pequeña Anti-Pérdida", cat: "kids", price: "$200", desc: "Con arnés de seguridad." },
+            { id: 375, name: "Libreta para Colorear", cat: "kids", price: "$50", desc: "Dibujos de mandalas sencillos." },
+            { id: 376, name: "Caja de Crayones de Cera", cat: "kids", price: "$75", desc: "12 colores no tóxicos." },
+            { id: 377, name: "Juego de Pesca Magnético", cat: "kids", price: "$150", desc: "Para bañera o alberca." },
+            { id: 378, name: "Pinzas de Cabello 'Frutas'", cat: "kids", price: "$40", desc: "Set de 6, figuras de fruta." },
+            { id: 379, name: "Set de Sellos de Tinta", cat: "kids", price: "$80", desc: "6 sellos con figuras de animales." },
+            { id: 380, name: "Burbujero Gigante", cat: "kids", price: "$60", desc: "Líquido y aro grande." },
+            { id: 381, name: "Pizarrita Mágica LCD", cat: "kids", price: "$180", desc: "Para dibujar sin papel." },
+            { id: 382, name: "Puzzle de Madera (30 pzas)", cat: "kids", price: "$120", desc: "Temática de granja." },
+            { id: 383, name: "Flotador de Piscina Inflable", cat: "kids", price: "$160", desc: "Forma de flamenco." },
+            { id: 384, name: "Vasos Entrenadores (Set 2)", cat: "kids", price: "$90", desc: "Antiderrames, con asas." },
+            { id: 385, name: "Set 4 Broches de Presión", cat: "kids", price: "$40", desc: "Diseños de corazón y estrella." },
+            { id: 386, name: "Libreta con Aromas", cat: "kids", price: "$70", desc: "Hojas perfumadas." },
+            { id: 387, name: "Bloques de Construcción Suaves", cat: "kids", price: "$250", desc: "Para bebés, 10 piezas." },
+            { id: 388, name: "Juego de Té de Juguete", cat: "kids", price: "$190", desc: "Plástico resistente, 12 piezas." },
+            { id: 389, name: "Capa de Superhéroe (Roja)", cat: "kids", price: "$110", desc: "Satín, con velcro." },
+            { id: 390, name: "Títeres de Dedo (Set)", cat: "kids", price: "$50", desc: "Figuras de animales de tela." },
+            { id: 391, name: "Kit de Pintura para Dedos", cat: "kids", price: "$140", desc: "6 botes no tóxicos." },
+            { id: 392, name: "Manta de Actividades", cat: "kids", price: "$300", desc: "Con arcos y juguetes colgantes." },
+            { id: 393, name: "Cubo de Rubik Básico", cat: "kids", price: "$80", desc: "Versión 2x2 para principiantes." },
+            { id: 394, name: "Plastilina No Tóxica (6 colores)", cat: "kids", price: "$70", desc: "Con moldes y herramientas." },
+            { id: 395, name: "Libro de Pegatinas Reutilizables", cat: "kids", price: "$95", desc: "Temática de dinosaurios." },
+            { id: 396, name: "Set de Botes de Almuerzo", cat: "kids", price: "$150", desc: "3 tamaños, tapas de colores." },
+            { id: 397, name: "Pelota de Playa Inflable", cat: "kids", price: "$40", desc: "Grande, diseño de arcoíris." },
+            { id: 398, name: "Muñequera con Sonido (Bebé)", cat: "kids", price: "$60", desc: "Estimula la audición." },
+            { id: 399, name: "Set 4 Marcadores para Pizarra", cat: "kids", price: "$80", desc: "Borrables en seco." },
+            { id: 400, name: "Llavero de Peluche Unicornio", cat: "kids", price: "$75", desc: "Suave y con mucho brillo." }
+        ];
+
+        const giftIds = [12, 18, 52, 72, 81, 112, 119, 145, 158, 204, 207, 223, 235, 274, 308, 315, 361, 388]; 
+
+        const grid = document.getElementById('catalog');
+        const countLabel = document.getElementById('result-count');
+
+        function renderProducts(filter) {
+            grid.innerHTML = '';
+            let count = 0;
+            
+            products.forEach(product => {
+                let show = false;
+                if (filter === 'all') show = true;
+                else if (filter === 'regalos') {
+                    if (giftIds.includes(product.id) || product.name.includes("Set") || product.name.includes("Kit")) show = true;
+                } else if (product.cat === filter) show = true;
+
+                if (show) {
+                    count++;
+                    const msg = `Hola, me interesa el artículo ID #${product.id}: *${product.name}* (${product.price}). ¿Sigue disponible?`;
+                    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
+                    
+                    const card = document.createElement('div');
+                    card.className = `product-card ${product.cat === 'kids' ? 'card-kids' : ''}`;
+                    
+                    card.innerHTML = `
+                        <div class="card-img">
+                            <div class="img-badge">#${product.id}</div>
+                            <img src="imagenes/${product.id}.webp" 
+                                 alt="${product.name}" 
+                                 loading="lazy"
+                                 onclick="openModal(this.src)"
+                                 onerror="handleImageError(this, ${product.id})">
+                            <div class="placeholder-icon"><i class="fas fa-camera-retro"></i></div>
+                        </div>
+                        <div class="card-body">
+                            <h4 class="card-title">${product.name}</h4>
+                            <div class="card-price">${product.price}</div>
+                            <p class="card-desc">${product.desc}</p>
+                            <a href="${whatsappUrl}" target="_blank" class="btn-buy">
+                                <i class="fab fa-whatsapp"></i> ${product.cat === 'kids' ? '¡Lo quiero!' : 'Apartar'}
+                            </a>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                }
+            });
+            updateCountLabel(filter, count);
+        }
+
+        // Función inteligente para manejar WebP -> PNG -> Placeholder
+        function handleImageError(imageElement, id) {
+            if (imageElement.src.endsWith('.webp')) {
+                // Si falla el WebP, intentamos cargar el PNG
+                imageElement.src = `imagenes/${id}.png`;
+            } else {
+                // Si el PNG también falla, activamos el placeholder de cámara
+                const parent = imageElement.parentElement;
+                parent.classList.add('no-img');
+            }
+        }
+
+        function updateCountLabel(filter, count) {
+            if(count === 0) {
+                grid.innerHTML = '<div style="grid-column: 1/-1; text-align:center; padding: 50px; color: #999;">No hay productos en esta categoría.</div>';
+                countLabel.innerText = '';
+            } else {
+                const btn = document.querySelector(`[onclick="filterSelection('${filter}')"]`);
+                let label = filter === 'all' ? 'Catálogo Completo' : (btn ? btn.innerText : 'Resultados');
+                countLabel.innerText = `${label}: ${count} productos encontrados`;
+            }
+        }
+
+        function filterSelection(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            const btn = document.querySelector(`[onclick="filterSelection('${category}')"]`);
+            if(btn) btn.classList.add('active');
+            renderProducts(category);
+            
+            const container = document.querySelector('.container');
+            if(container) {
+                window.scrollTo({ top: container.offsetTop - 150, behavior: 'smooth' });
+            }
+        }
+
+        function openModal(imgSrc) {
+            // No abrir modal si es un placeholder (sin imagen real)
+            if (imgSrc.includes('undefined') || !imgSrc.includes('imagenes/')) return;
+            
+            const modal = document.getElementById("imageModal");
+            const modalImg = document.getElementById("modalImg");
+            modal.style.display = "flex";
+            modalImg.src = imgSrc;
+        }
+
+        function closeModal() { document.getElementById("imageModal").style.display = "none"; }
+
+        // Inicializar la carga de productos
+        renderProducts('all');
+    </script>
+</body>
+</html>
